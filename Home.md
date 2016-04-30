@@ -157,7 +157,7 @@ Containing a subfolder named according to the existing taxonomic rank. within ea
 
 	Fasta:		With sequences belonging to that taxonomic rank
 	Distance:	With the corresponding distance of the sequences within each fasta file
-	List:        	Produced via clustering each sequencing using the assigned cutoff from the lookup table
+	List:		Produced via clustering each sequencing using the assigned cutoff from the lookup table
 
 #Testing
 ##Example command (training): 
