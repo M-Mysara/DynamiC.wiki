@@ -114,6 +114,13 @@ To specify testing mode use the following option
 		ID2	Bacteria(100);Aquificae(100);Aquificae(100);Aquificales(100);Aquificaceae(100);unclassified;
 
 ####Non-mandatory Options:
+	_k	location within the 16S rRNA gene
+		According to the window length and frame shift (specified within the training mode of the lookup table)
+		For instance:
+			If your amplicon  targeting V3-4 region within the 16S rRNA gene with a length of 500 bases
+			The _k should be equal 5 as: 1 (1-500), 2 (50-550). 3 (100-600), 4 (150-650), 5 (200-700), 6 (250-750)
+			Assuming _s 50 and _w 500 parameter and their values were used in training
+
 	_e mothur clustering algorithm default is "average"
 		Options are:
 			Average Neighborhood  => average
