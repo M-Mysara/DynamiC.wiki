@@ -118,7 +118,8 @@ To specify testing mode use the following option
 		According to the window length and frame shift (specified within the training mode of the lookup table)
 		For instance:
 			If your amplicon  targeting V3-4 region within the 16S rRNA gene with a length of 500 bases
-			The _k should be equal 5 as: 1 (1-500), 2 (50-550). 3 (100-600), 4 (150-650), 5 (200-700), 6 (250-750)
+			The _k should be equal 6 which corresponds to position 250 to 750 within the 16S rRNA gene
+			As: 1 (1-500), 2 (50-550). 3 (100-600), 4 (150-650), 5 (200-700), 6 (250-750)
 			Assuming _s 50 and _w 500 parameter and their values were used in training
 
 	_e mothur clustering algorithm default is "average"
