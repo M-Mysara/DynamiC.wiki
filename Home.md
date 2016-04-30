@@ -147,7 +147,7 @@ Containing a subfolder named according for each taxonomic rank within each:
 
 	Fasta:		With sequences trimmed for each frame shift (specified by _s)
 	Distance:	With the corresponding distance of the sequences within each fasta file
-	Summary:        Produced via "R" with the distance distribution (minimum, median, max) distances among others
+	Summary:	Produced via "R" with the distance distribution (minimum, median, max) distances among others
 
 ##Testing Mode
 ###Final
