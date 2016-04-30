@@ -6,9 +6,9 @@ In this context, we have developed a new tool named Dynamic Cutoff (DynamiC) cap
 
 
 #Syntax:
-##	perl DynamiC.pl {options}
-###!!! make sure you use an underscore (not a hyphen) to specify the options.
-###!!! make sure you use the complete path when describing files.
+####	perl DynamiC.pl {options}
+#####make sure you use an underscore (not a hyphen) to specify the options!
+#####make sure you use the complete path when describing files!
 
 
 There are two modes to run DynamiC, Training or testing mode, they can be specified via the "_m" option. The training mode is used to build up your lookup table that will be utilized in later on when running the testing mode. The lookup table is a table of specific clustering cutoff that depend on the taxonomic rank specified (default is taxonomic family) and the location (and length) of the used amplicon within the 16S rRNA gene. 
@@ -19,20 +19,44 @@ For instance:
     Streptococcaceae      0.012             0.03
     Pseudomonadaceae      0.025             0.01
 
-Yet. the produced lookup table would calculate appropriate cutoff for the entire 16S rRNA gene location (with a length and frequency dependent on the options used see below).
+Yet. the produced lookup table would calculate appropriate cutoffs for the entire 16S rRNA gene regions (with a length and frequency dependent on the options used see below). This lookup table will be then fed to as one of the input for the testing mode, where DynamiC would utilize these cutoffs to cluster the input sequences into OTUs with potentially closer correspondence to the existing species with the sample, and lesser variability upon comparing results from different region of the 16S rRNA gene of the same sample(s). 
 
 
-Training Mode:
+##Training Mode:
 Used to calculate a lookup table to be used in the testing mode
-Mandatory Options:
-•	_m	train
-•	 _f	Fasta file of database (e.g. type straing Living Tree Project database) 
-•	_t	Two column file with the database IDs and the Taxonomic families.
-•	_r	Reference database for aligning as silva.
-Non-mandatory Options:
-•	_w	Average window size (resembling the size of the amplicons, default= 500)
-•	_s	Window frame shift size (default= 50)
-•	_c	Cut-off stringent level (between 0 to 1, default= 10)
-•	_z	Minimum size of accepted families with (default 3)
-•	_u	 Upper cut-off value for OTUs clustering (default= 0.01)
-•	_h	Lower cut-off value for OTUs clustering (default= 0.03) 
+to specify training mode use the following option 
+#####	perl DynamiC.pl _m train
+
+####Mandatory Options:	
+#####_f	Fasta file
+	Fasta file of the full length 16S rRNA gene sequences. 
+	this file can be downloaded from various databases such as Silva, greengene and RDP. 
+	Here we applied the type straing Living Tree Project fasta file.
+#####_t	Two column file with the database IDs and the Taxonomic Rank.
+	We recommend using the Family taxonomic rank. The file should look like this: 
+	ID		Taxonomic_Rank
+	X78017		Acidaminococcaceae
+	AF473835	Acidaminococcaceae
+	X72865		Acidaminococcaceae
+	AB490811	Acidaminococcaceae
+	X81037		Spirochaetaceae
+	AJ0012380	Spirochaetaceae
+#####_r	a pre-aligned Reference dataset (that will be used for alignment)
+	Here we apply mothur version of silva database
+	It can be downloaded from http://www.mothur.org/wiki/Silva_reference_files
+
+####Non-mandatory Options:
+	_w	Average window size (default 500)
+		This option allows specifying the length of your amplicon. for instance: 
+		If MiSeq with completely overlapping reads is used with a length of 300 bases, this option is set to 300
+	_s	Window frame shift size (default 50)
+		This option allows specifying the resolution level of your lookup table. It can range from 1 (slowest) to 1600 (fastest).
+		It should be used to easily locate that cutoff of your amplicon region within the 16S rRNA gene.
+		Applying the default value (with _w 500) would calculate the cutoffs for positions ranging from (1-500), (50-550), (100-600) etc.
+
+ 
+	_c	Cut-off stringent level (between 0 to 1, default= 10)
+		
+	_z	Minimum size of accepted families with (default 3)
+	_u	 Upper cut-off value for OTUs clustering (default= 0.01)
+	_h	Lower cut-off value for OTUs clustering (default= 0.03) 
