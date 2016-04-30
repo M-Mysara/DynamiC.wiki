@@ -1,10 +1,10 @@
 
-										||||||||||||||||||||||||||||||||||||||||||||||||
-										||              Welcome To DynamiC	          ||
-										|| Software for constructing a lookup table   ||
-										||		for more accurate OTU clustering	  ||
-										||    Copyright (C) 2016  <M.Mysara et al>    ||
-										||||||||||||||||||||||||||||||||||||||||||||||||
+								||||||||||||||||||||||||||||||||||||||||||||||||
+								||              Welcome To DynamiC	          ||
+								|| Software for constructing a lookup table   ||
+								||		for more accurate OTU clustering	  ||
+								||    Copyright (C) 2016  <M.Mysara et al>    ||
+								||||||||||||||||||||||||||||||||||||||||||||||||
 
 						 	 DynamiC version 1, Copyright (C) 2016, M.Mysara et al
 							 DynamiC comes with ABSOLUTELY NO WARRANTY.
