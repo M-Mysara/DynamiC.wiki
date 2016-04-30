@@ -133,21 +133,22 @@ The DynamiC program generates different text output files distributed over two f
 ####Families folder:
 	Containing several fasta file each including all sequences with the same taxonomic rank inserted.
 ####Distance_window_ "_w":
-			
-	The name depend on the window size specified via _w option
-	Containing a subfolder named according for each taxonomic rank within each:
-		Fasta:		With sequences trimmed for each frame shift (specified by _s)
-		Distance:	With the corresponding distance of the sequences within each fasta file
-		Summary:        Produced via "R" with the distance distribution (minimum, median, max) distances among others
+The name depend on the window size specified via _w option
+Containing a subfolder named according for each taxonomic rank within each:
+
+	Fasta:		With sequences trimmed for each frame shift (specified by _s)
+	Distance:	With the corresponding distance of the sequences within each fasta file
+	Summary:        Produced via "R" with the distance distribution (minimum, median, max) distances among others
 
 ##Testing Mode
 ###Final
 Contains the final list file ending with (.list) [commonly refered to as mapping file]
 ###Temp
-	Containing a subfolder named according to the existing taxonomic rank. within each:
-		Fasta:		With sequences belonging to that taxonomic rank
-		Distance:	With the corresponding distance of the sequences within each fasta file
-		List:        	Produced via clustering each sequencing using the assigned cutoff from the lookup table
+Containing a subfolder named according to the existing taxonomic rank. within each:
+
+	Fasta:		With sequences belonging to that taxonomic rank
+	Distance:	With the corresponding distance of the sequences within each fasta file
+	List:        	Produced via clustering each sequencing using the assigned cutoff from the lookup table
 
 #Testing
 ##Example command (training): 
@@ -157,13 +158,13 @@ Contains the final list file ending with (.list) [commonly refered to as mapping
 
 The different input file (LTP.fasta, LTP.table, Test_Lookup, test.fasta, test.names, test.Tax.wang.taxonomy) are included in the software. It will produce in the output path a file containing the results i.e. two files named Test_Lookup and test.lookup.an.list. The Test dataset is a part of the data published in:
 
-	M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. 
+####M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. 
 
 #Citing
 If you are going to use DynamiC, please cite it with the included software (mothur):
 
-	Mysara M., P. Vandamme, N. Leys, J. Raes and P. Monsieurs, 2016, Reconciliation between Operational Taxonomic Units and Species Boundaries, in preparation.
-	Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
+####Mysara M., P. Vandamme, N. Leys, J. Raes and P. Monsieurs, 2016, Reconciliation between Operational Taxonomic Units and Species Boundaries, in preparation.
+####Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
 
 #Contact us
 For questions, bugs and suggestions, please refer to mohamed.mysara@gmail.com & pieter.monsieurs@ sckcen.be
