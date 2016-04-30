@@ -113,7 +113,7 @@ To specify testing mode use the following option
 		ID1	Bacteria(100);Deinococcus-Thermus(100);Deinococci(100);Thermales(100);Thermaceae(100);unclassified;
 		ID2	Bacteria(100);Aquificae(100);Aquificae(100);Aquificales(100);Aquificaceae(100);unclassified;
 
-_k	location within the 16S rRNA gene
+	_k	location within the 16S rRNA gene
 		According to the window length and frame shift (specified within the training mode of the lookup table)
 		For instance:
 			If your amplicon  targeting V3-4 region within the 16S rRNA gene with a length of 500 bases
