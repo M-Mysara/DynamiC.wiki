@@ -176,5 +176,6 @@ If you are going to use DynamiC, please cite it with the included software (moth
 ####Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
 
 #Contact us
-For questions, bugs and suggestions, please refer to mohamed.mysara@gmail.com & pieter.monsieurs@ sckcen.be
+For questions, bugs and suggestions, please refer to mohamed.mysara@gmail.com & pieter.monsieurs@sckcen.be
+
 Developed by M.Mysara et al. 2016
