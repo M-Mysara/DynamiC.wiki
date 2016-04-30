@@ -91,7 +91,7 @@ to specify training mode use the following option
 ##Testing Mode:
 Used to cluster 16s rRNA gene amplicon sequencing data with our proposed lookup table obtained via training mode
 To specify testing mode use the following option 
-#####	perl DynamiC.pl _m train
+#####	perl DynamiC.pl _m test
 
 ####Mandatory Options:
 	_w	Look Up table (created from the training mode)
