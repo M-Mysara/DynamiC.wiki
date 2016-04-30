@@ -128,10 +128,10 @@ The DynamiC program generates different text output files distributed over two f
 
 ##Training Mode
 ###Final
-		Contains the final lookup table file named LookUp_table.
+Contains the final lookup table file named LookUp_table.
 ###Temp
 ####Families folder:
-	Containing several fasta file each including all sequences with the same taxonomic rank inserted.
+Containing several fasta file each including all sequences with the same taxonomic rank inserted.
 ####Distance_window_ "_w":
 The name depend on the window size specified via _w option
 Containing a subfolder named according for each taxonomic rank within each:
