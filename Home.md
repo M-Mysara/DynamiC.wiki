@@ -141,8 +141,8 @@ Contains the final lookup table file named LookUp_table.
 ###Temp
 ####Families folder:
 Containing several fasta file each including all sequences with the same taxonomic rank inserted.
-####Distance_window_ "_w":
-The name depend on the window size specified via _w option
+####Distance_window_ "size":
+The word "size" would change depending on the size specified via _w option
 Containing a subfolder named according for each taxonomic rank within each:
 
 	Fasta:		With sequences trimmed for each frame shift (specified by _s)
