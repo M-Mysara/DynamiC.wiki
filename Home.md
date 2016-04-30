@@ -1,5 +1,17 @@
-##Welcome to the DynamiC wiki!
 
+										||||||||||||||||||||||||||||||||||||||||||||||||
+										||              Welcome To DynamiC	          ||
+										|| Software for constructing a lookup table   ||
+										||		for more accurate OTU clustering	  ||
+										||    Copyright (C) 2016  <M.Mysara et al>    ||
+										||||||||||||||||||||||||||||||||||||||||||||||||
+
+						 	 DynamiC version 1, Copyright (C) 2016, M.Mysara et al
+							 DynamiC comes with ABSOLUTELY NO WARRANTY.
+							 This is free software, and you are welcome to redistribute it under
+							 certain conditions; please refer to \'COPYING\' for details.;
+							 The software also includes \"mothur\" also under GNU Copyright
+#Introducing DynamiC (Dynamic Cutoff for OTU cluster)
 #####The development of high-throughput sequencing technologies has revolutionized the field of microbial ecology via 16S RNA gene amplicon sequencing approaches. Clustering those amplicon sequencing data into Operational Taxonomic Units (OTUs) is one of the most commonly used approaches to approximate a bacterial species. Since a 97% 16S rRNA sequence similarity has been widely used in bacterial taxonomy as one of the criteria to delineate species, this cut-off is often applied when clustering amplicon reads into OTUs. However, where this cut-off is derived based on full-length 16S rRNA genes, the amplicons obtained with current high-throughput sequencing approaches in general only rely on one or two variable regions within this 16S rRNA gene. Therefore, within this work we assess the paradigm that applying a clustering step using a sequence similarity cut-off of 97% would lead to OTUs accurately corresponding to species. We show that the robustness of this species cut-off is questionable when applied to short amplicons that are only representing a small part of the full 16S rRNA gene. Indeed, the selected amplicon might be evolutionary more conserved for a specific taxonomic lineage, leading to the merging of different species at the OTU level. Based on our observations we claim that integrating the differential evolutional rates of taxonomic lineages by defining a taxonomic dependent OTU cut-off score, provides a more accurate correspondence between OTUs and species. 
 #####In this context, we have developed a new tool named Dynamic Cutoff (DynamiC) capable of building a dynamic cut-off table "lookup table" for clustering that is taxonomic dependent region specific. In addition, DynamiC is also able to utilize this lookup table to further cluster 16S rRNA sequencing data into a more accurate clusters of operational taxonomic units (OTUs). DynamiC is perl based and freely available.  
 
@@ -77,57 +89,82 @@ to specify training mode use the following option
  		This can be important in order not to overmerge species into the same OTU.
 
 ##Testing Mode:
-Used to calculate a lookup table to be used in the testing mode
+Used to cluster 16s rRNA gene amplicon sequencing data with our proposed lookup table obtained via training mode
+To specify testing mode use the following option 
+#####	perl DynamiC.pl _m train
+
 ####Mandatory Options:
-	_m	test
 	_w	Look Up table (created from the training mode)
-	_f	Fasta file of your sample
+	_f	Fasta file of your unique (dereplicated) fasta IDs and sequences within your sample.
+
 	_n	Name file of your sample
-	_t	Taxonomy file of your sample (created using mothur classify.seqs command)
+		Obtain using mothur (unique.seqs) command
+		Two column file "tab separated" 
+			First column: IDs of unique sequences within the fasta file
+			Second column: all IDs with sequences  matching the corresponding ID "comma separated"
+		For example:
+			ID1	ID1,ID5,ID6,ID7
+			ID2	ID2,ID3
+			ID4	ID4
+
+	_t	Taxonomy file of your sample
+		A file with the sequence ID on one coloumn and taxonomic classification on the other column
+		Created using mothur (classify.seqs) command, for example:
+		ID1	Bacteria(100);Deinococcus-Thermus(100);Deinococci(100);Thermales(100);Thermaceae(100);unclassified;
+		ID2	Bacteria(100);Aquificae(100);Aquificae(100);Aquificales(100);Aquificaceae(100);unclassified;
+
 ####Non-mandatory Options:
-	_e mothur clustering algorithm (average, nearest or furthest, default is average)
+	_e mothur clustering algorithm default is "average"
+		Options are:
+			Average Neighborhood  => average
+			Nearest Neighborhood  => nearest 
+			Furthest Neighborhood => furthest
 ##General Options:
 	_p number of processors (default =1)
 	_o Output path (Mandatory)
 
-#Example command:
-##Example command (training): 
-	perl DynamiC.pl _m train _f /PATH/LTP.fasta _t /PATH/LTP.table _r /PATH/silva.bacteria.fasta _p 10 _u 0 _h 1 _o /PATH/output
-##Example command (testing):
-	perl DynamiC.pl _m test _w /PATH/Lookup.table _f /PATH/test.fasta _n /PATH/test.names _t /PATH/test.Tax.wang.taxonomy _o /PATH/output _p 10
-To see the program help, type perl DynamiC.pl (with no parameters). 
-
 #Output Files
-The DynamiC program generates different text output files distributed over two folders "Final" and " Temp"
-Inside each of them another folder can be found, having different output depending on the mode
-Training Mode
-•	Final:
-Contains the final lookup table named LookUp_table.
-•	Temp:
-o	Families folder:
-o	Contains the splitted fasta files (according to the individual families) named according to the corresponding family name.
-o	Distance_window_ folder:
-Containing a subfolder named according to the existing taxonomic families within each a fasta, distance and summary files for each frame window used (check _w and _s options for more detail) 
+The DynamiC program generates different text output files distributed over two folders "Final" and " Temp". Inside each of them another folder can be found, having different output depending on the mode.
+
+##Training Mode
+###Final
+		Contains the final lookup table file named LookUp_table.
+###Temp
+####Families folder:
+	Containing several fasta file each including all sequences with the same taxonomic rank inserted.
+####Distance_window_ "_w":
+			
+	The name depend on the window size specified via _w option
+	Containing a subfolder named according for each taxonomic rank within each:
+		Fasta:		With sequences trimmed for each frame shift (specified by _s)
+		Distance:	With the corresponding distance of the sequences within each fasta file
+		Summary:        Produced via "R" with the distance distribution (minimum, median, max) distances among others
 
 ##Testing Mode
-•	Final:
-Contains the final list file ending with (.list).
-•	Temp:
-Containing a subfolder named according to the existing taxonomic families within each a fasta, distance, name, and list files for all reads belonging to the selected family. 
+###Final
+Contains the final list file ending with (.list) [commonly refered to as mapping file]
+###Temp
+	Containing a subfolder named according to the existing taxonomic rank. within each:
+		Fasta:		With sequences belonging to that taxonomic rank
+		Distance:	With the corresponding distance of the sequences within each fasta file
+		List:        	Produced via clustering each sequencing using the assigned cutoff from the lookup table
 
 #Testing
 ##Example command (training): 
 	perl DynamiC.pl _m train _f /PATH/LTP.fasta _t /PATH/LTP.table _r /PATH/silva.bacteria.fasta
 ##Example command (testing):
 	perl DynamiC.pl _m test _w /PATH/Test_Lookup _f /PATH/test.fasta _n /PATH/test.names _t /PATH/test.Tax.wang.taxonomy
-The different input file (LTP.fasta, LTP.table, Test_Lookup, test.fasta, test.names, test.Tax.wang.taxonomy) are included in the software. It will produce in the output path a file containing the results i.e. two files named Test_Lookup and test.lookup.an.list
-The Test dataset is a part of the data published in:
-M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. first published online January 13, 2015 doi:10.1093/nar/gku1341.
--------
+
+The different input file (LTP.fasta, LTP.table, Test_Lookup, test.fasta, test.names, test.Tax.wang.taxonomy) are included in the software. It will produce in the output path a file containing the results i.e. two files named Test_Lookup and test.lookup.an.list. The Test dataset is a part of the data published in:
+
+	M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. 
+
 #Citing
 If you are going to use DynamiC, please cite it with the included software (mothur):
+
 	Mysara M., P. Vandamme, N. Leys, J. Raes and P. Monsieurs, 2016, Reconciliation between Operational Taxonomic Units and Species Boundaries, in preparation.
 	Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
+
 #Contact us
 For questions, bugs and suggestions, please refer to mohamed.mysara@gmail.com & pieter.monsieurs@ sckcen.be
 Developed by M.Mysara et al. 2016
