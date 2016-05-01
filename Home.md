@@ -136,13 +136,13 @@ To specify testing mode use the following option
 #Output Files
 The DynamiC program generates different text output files distributed over two folders "Final" and " Temp". Inside each of them another folder can be found, having different output depending on the mode.
 
-##Training Mode
-###Final
+###Training Mode
+####Final
 Contains the final lookup table file named LookUp_table.
-###Temp
-####Families folder:
+####Temp
+#####Families folder:
 Containing several fasta file each including all sequences with the same taxonomic rank inserted.
-####Distance_window_ "size":
+#####Distance_window_ "size":
 The word "size" would change depending on the size specified via _w option
 Containing a subfolder named according for each taxonomic rank within each:
 
@@ -150,10 +150,10 @@ Containing a subfolder named according for each taxonomic rank within each:
 	Distance:	With the corresponding distance of the sequences within each fasta file
 	Summary:	Produced via "R" with the distance distribution (minimum, median, max) distances among others
 
-##Testing Mode
-###Final
+###Testing Mode
+####Final
 Contains the final list file ending with (.list) [commonly refered to as mapping file]
-###Temp
+####Temp
 Containing a subfolder named according to the existing taxonomic rank. within each:
 
 	Fasta:		With sequences belonging to that taxonomic rank
@@ -161,20 +161,20 @@ Containing a subfolder named according to the existing taxonomic rank. within ea
 	List:		Produced via clustering each sequencing using the assigned cutoff from the lookup table
 
 #Testing
-##Example command (training): 
+###Example command (training): 
 	perl DynamiC.pl _m train _f /PATH/LTP.fasta _t /PATH/LTP.table _r /PATH/silva.bacteria.fasta
-##Example command (testing):
+###Example command (testing):
 	perl DynamiC.pl _m test _w /PATH/Test_Lookup _f /PATH/test.fasta _n /PATH/test.names _t /PATH/test.Tax.wang.taxonomy
 
 The different input file (LTP.fasta, LTP.table, Test_Lookup, test.fasta, test.names, test.Tax.wang.taxonomy) are included in the software. It will produce in the output path a file containing the results i.e. two files named Test_Lookup and test.lookup.an.list. The Test dataset is a part of the data published in:
 
-####M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. 
+#####M. Schirmer, U. Ijaz, R. D'Amore, Neil Hall, W. Sloan, and C. Quince (2015) Insight into biases and sequencing errors for amplicon sequencing with the Illumina MiSeq platform, Nucl. Acids Res. 
 
 #Citing
 If you are going to use DynamiC, please cite it with the included software (mothur):
 
-####Mysara M., P. Vandamme, N. Leys, J. Raes and P. Monsieurs, 2016, Reconciliation between Operational Taxonomic Units and Species Boundaries, in preparation.
-####Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
+#####Mysara M., P. Vandamme, N. Leys, J. Raes and P. Monsieurs, 2016, Reconciliation between Operational Taxonomic Units and Species Boundaries, in preparation.
+#####Schloss PD, Westcott SL, Ryabin T, Hall JR, Hartmann M, Hollister EB, et al. (2009). Introducing mothur: open-source, platform-independent, community-supported software for describing and comparing microbial communities. Applied and environmental microbiology 75:7537–41.
 
 #Contact us
 For questions, bugs and suggestions, please refer to mohamed.mysara@gmail.com & pieter.monsieurs@sckcen.be
