@@ -164,7 +164,7 @@ Containing a subfolder named according to the existing taxonomic rank. within ea
 ###Example command (training): 
 	perl DynamiC.pl _m train _f /PATH/LTP.fasta _t /PATH/LTP.table _r /PATH/silva.bacteria.fasta
 ###Example command (testing):
-	perl DynamiC.pl _m test _w /PATH/Test_Lookup _f /PATH/test.fasta _n /PATH/test.names _t /PATH/test.Tax.wang.taxonomy
+	perl DynamiC.pl _m test _w /PATH/Test_Lookup _f /PATH/test.fasta _n /PATH/test.names _t /PATH/test.Tax.wang.taxonomy _k 6
 
 The different input file (LTP.fasta, LTP.table, Test_Lookup, test.fasta, test.names, test.Tax.wang.taxonomy) are included in the software. It will produce in the output path a file containing the results i.e. two files named Test_Lookup and test.lookup.an.list. The Test dataset is a part of the data published in:
 
